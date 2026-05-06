@@ -1,0 +1,38 @@
+[package]
+name = "job-finder-agent"
+version = "0.1.0"
+edition = "2021"
+description = "Telegram RAG job finder agent (Rust)"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+tokio = { version = "1", features = ["full", "signal"] }
+teloxide = { version = "0.12", features = ["macros"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.7", features = ["sqlite", "runtime-tokio", "macros", "chrono"] }
+fastembed = "4"
+lopdf = "0.33"
+docx-rs = "0.4"
+scraper = "0.20"
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+thiserror = "1"
+dotenvy = "0.15"
+url = "2"
+urlencoding = "2"
+readability = "0.3"
+axum = "0.7"
+prometheus = "0.13"
+lazy_static = "1.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[[bin]]
+name = "job-finder-agent"
+path = "src/main.rs"
